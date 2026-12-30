@@ -5,6 +5,27 @@ first. Rules are in AGENTS.md.
 
 ---
 
+## 30 December 2026 · Claude (builder) · Change 42: posts page shows old drafts; investor catalog line
+
+### What happened
+
+- The one failing test (posts page, `test_28_posts_by_purpose_with_hooks_and_tagged_links_per_platform`) was a display bug: `/admin/marketing` only listed posts dated in the last 21 days, so drafts left over from October were hidden while the count said "16 waiting for approval". Fixed: drafts and approved posts now always show. Nothing was sent or approved by this change.
+- Diane approved the catalog line (voice, 30 December): "Choose the industries you're interested in. Mark each fund yes, no, or maybe. Want to explore more? Change your industries and start again." Added under the catalog heading. Wording is hers; no compliance claim in it.
+- **83 of 83 tests pass.** The posts test was not edited; the page was fixed. No new test for the catalog line (wording only, no behaviour change).
+
+### Not done (still open)
+
+- The review gate for social posts (block Approve while the flagged-words screen shows hits; require a tick that each platform's text was read). Not built; Diane has asked for it, and the approach needs her yes.
+- Whether social posts fall under the attorney lock (AGENTS section 5 covers email only). Question for the attorney.
+
+### Open decisions
+
+| # | Question | What the code does meanwhile |
+|---|---|---|
+| 56 | Should social posts be held until `attorney_approved` is 1, as email is? | Posts are not held by that switch. |
+
+---
+
 ## 12 November 2026 · Claude (builder) · Change 41: Accessibility button, skip link, no self-submitting dropdown
 
 ### What happened

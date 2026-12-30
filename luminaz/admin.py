@@ -586,7 +586,7 @@ def marketing():
                     flash("Sent.", "ok")
         db.commit()
         return redirect(url_for("admin.marketing"))
-    rows = db.execute("SELECT * FROM posts WHERE scheduled_for >= date('now', '-21 days') ORDER BY scheduled_for, id").fetchall()
+    rows = db.execute("SELECT * FROM posts WHERE scheduled_for >= date('now', '-21 days') OR status IN ('draft', 'approved') ORDER BY scheduled_for, id").fetchall()
     rendered = {r["id"]: mk.render(r) for r in rows}
     flags = {r["id"]: screen_text(" ".join(((r["hook"] or ""), r["long_body"], r["short_body"])), extra=POST_FLAGS) for r in rows}   # change 29
     counts = {r["status"]: r["n"] for r in db.execute("SELECT status, COUNT(*) AS n FROM posts GROUP BY status")}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% block title %}Funds - Luminaz{% endblock %}{% block mainclass %}wide{% endblock %}{% block content %}
 <h1>Funds</h1><p class="sub">Shown in the order they were listed, left to right then down. No ranking, no paid placement.</p>
+<p class="small">Choose the industries you're interested in. Mark each fund yes, no, or maybe. Want to explore more? Change your industries and start again.</p>
 {% if using_criteria %}<div class="flash ok">Showing funds that fit what you told us{% if crit.categories %}: {{ crit.categories|join(', ') }}{% endif %}{% if crit.max_min %}; minimum up to {{ crit.max_min|money }}{% endif %}{% if crit.max_term %}; term up to {{ '%g'|format(crit.max_term) }} years{% endif %}. Still in the order listed. <a href="{{ url_for('investor.catalog', all=1) }}">Show all funds</a> · <a href="{{ url_for('investor.criteria') }}">Change my answers</a></div>
 {% elif not crit %}<div class="card"><b>Tell us what you're looking for.</b> Three quick questions set your starting filters; only you see them. <a class="btn sm alt" href="{{ url_for('investor.criteria') }}">Answer three questions</a></div>{% endif %}
 <form method="get" class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
