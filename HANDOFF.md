@@ -19,6 +19,27 @@ first. Rules are in AGENTS.md.
 
 ---
 
+## 30 December 2026 · Claude (builder) · Change 44: everyone with an account on the admin investors page
+
+### What happened
+
+- Diane asked for a list of every user with sign-up day, last login and the day they stopped. The investors page already listed investors only (sign-up date, marks, requests). Added a second table, "Everyone with an account", listing investors and fund managers: name, email, role, signed up, last login, stopped email.
+- "Stopped email" is the day a person unsubscribed (the do-not-email list). **There is no account-closure date in the app yet.** Diane's word is needed on what "stopped" means: closed account, or unsubscribed from email.
+- Backup: `../backups/app_2026-12-30_before_user_list.zip`.
+- **84 of 84 tests pass** (83 before, 1 new: `test_44_everyone_with_an_account_on_the_investors_page`).
+
+### Not done (on Diane's list, in this order)
+
+Search page, refund requests (record only, with reason; Diane processes refunds herself), password reset link to the user's own email, block, error log, activity record, the two switches (duration = how long a post schedule runs; channels = which platforms each post goes to), a suppression list view, a support inbox, a consent record view, a deletion-request route.
+
+### Open decisions
+
+| # | Question | What the code does meanwhile |
+|---|---|---|
+| 57 | What does "stopped" mean: an account closed, or an unsubscribe from email? | Shows the unsubscribe date only; no account-closure date exists. |
+
+---
+
 ## 30 December 2026 · Claude (builder) · Change 42: posts page shows old drafts; investor catalog line
 
 ### What happened

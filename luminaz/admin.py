@@ -343,7 +343,11 @@ def investors():
                      " WHERE u.role = 'investor' ORDER BY u.created_at DESC LIMIT 1000").fetchall()
     total = db.execute("SELECT COUNT(*) FROM users WHERE role = 'investor'").fetchone()[0]
     leads = db.execute("SELECT * FROM calculator_leads ORDER BY created_at DESC LIMIT 500").fetchall()
-    return render_template("admin/investors.html", investors=inv, leads=leads, total=total)
+    # Everyone with an account (change 44): sign-up, last login, and the day they stopped getting email.
+    everyone = db.execute("SELECT u.name, u.email, u.role, u.created_at, u.last_login, s.created_at AS stopped_at"
+                          " FROM users u LEFT JOIN suppressions s ON s.email = u.email"
+                          " WHERE u.role IN ('investor', 'manager') ORDER BY u.created_at DESC LIMIT 2000").fetchall()
+    return render_template("admin/investors.html", investors=inv, leads=leads, total=total, everyone=everyone)
 
 
 @bp.route("/settings", methods=("GET", "POST"))

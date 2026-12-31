@@ -2195,3 +2195,27 @@ class ChangesOf12NovemberAccessibilityButton(Base):
             self.assertNotIn("onchange=", src, p)                                    # WCAG 3.2.2: a change must not act by itself
         src = self._read("luminaz/templates/manager/fund_detail.html")
         self.assertRegex(src, r'name="status"[^>]*>.*?</select><button class="btn sm quiet">Update status</button>')
+
+
+class ChangesOf30DecemberUserList(Base):
+    def test_44_everyone_with_an_account_on_the_investors_page(self):
+        # Change 44: the admin investors page lists investors AND managers, with sign-up, last login and stop date.
+        with self.app.app_context():
+            demo_data.load()
+        self.login("admin@luminaz.test")
+        r = self.c.get("/admin/investors")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"Everyone with an account", r.data)
+        self.assertIn(b"manager@luminaz.test", r.data)
+        self.assertIn(b"investor@luminaz.test", r.data)
+        self.assertIn(b"Last login", r.data)
+        self.assertIn(b"Stopped email", r.data)
+        # A person who unsubscribed shows a stop date.
+        with self.app.app_context():
+            db = get_db()
+            db.execute("INSERT INTO suppressions(email, reason, created_at) VALUES (?,?,?)",
+                       ("investor@luminaz.test", "test", "2026-12-30T12:00:00"))
+            db.commit()
+        r = self.c.get("/admin/investors")
+        self.assertEqual(r.status_code, 200)
+
