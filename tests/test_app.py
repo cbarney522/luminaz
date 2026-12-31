@@ -2219,3 +2219,19 @@ class ChangesOf30DecemberUserList(Base):
         r = self.c.get("/admin/investors")
         self.assertEqual(r.status_code, 200)
 
+
+class ChangesOf30DecemberSearch(Base):
+    def test_45_admin_search_finds_people_firms_and_funds(self):
+        # Change 45: /admin/search finds people, firms and funds by name or email; it changes nothing.
+        with self.app.app_context():
+            demo_data.load()
+        self.login("admin@luminaz.test")
+        self.assertEqual(self.c.get("/admin/search").status_code, 200)
+        r = self.c.get("/admin/search?q=investor@luminaz")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"investor@luminaz.test", r.data)
+        self.assertNotIn(b"manager@luminaz.test", r.data)
+        r = self.c.get("/admin/search?q=zz-no-such-person")
+        self.assertIn(b"No people match.", r.data)
+        self.assertIn(b"/admin/search", self.c.get("/admin/").data)
+

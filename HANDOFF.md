@@ -40,6 +40,21 @@ Search page, refund requests (record only, with reason; Diane processes refunds 
 
 ---
 
+## 30 December 2026 · Claude (builder) · Change 45: admin search page
+
+### What happened
+
+- Diane asked for a search page. Added `/admin/search` (read-only): finds people (investors and managers) by name or email, firms by name, and funds by name. A "Search" link sits in the admin menu.
+- Diane confirmed (30 December) that "stopped email" meaning unsubscribed is fine. Decision 57 closed.
+- Backup: `../backups/app_2026-12-30_before_search.zip`.
+- **85 of 85 tests pass** (84 before, 1 new: `test_45_admin_search_finds_people_firms_and_funds`).
+
+### Not done (still on Diane's list)
+
+Reset password link, refund requests (record only, with reason), block, error log, activity record, the two switches, suppression list view, support inbox, consent record view, deletion-request route.
+
+---
+
 ## 30 December 2026 · Claude (builder) · Change 42: posts page shows old drafts; investor catalog line
 
 ### What happened

@@ -657,6 +657,23 @@ def daily():
     return redirect(url_for("admin.billing_page"))
 
 
+@bp.route("/search")
+@login_required("admin")
+def search():
+    """Find a person, firm or fund by name or email (change 45). Read-only."""
+    q = (request.args.get("q") or "").strip()[:100]
+    db = get_db()
+    people, firms, funds = [], [], []
+    if q:
+        like = "%" + q.lower() + "%"
+        people = db.execute("SELECT id, name, email, role, created_at, last_login FROM users"
+                            " WHERE role IN ('investor','manager') AND (lower(name) LIKE ? OR lower(email) LIKE ?)"
+                            " ORDER BY created_at DESC LIMIT 100", (like, like)).fetchall()
+        firms = db.execute("SELECT id, name, state FROM firms WHERE lower(name) LIKE ? ORDER BY name LIMIT 100", (like,)).fetchall()
+        funds = db.execute("SELECT id, fund_number, name, status FROM funds WHERE lower(name) LIKE ? ORDER BY fund_number LIMIT 100", (like,)).fetchall()
+    return render_template("admin/search.html", q=q, people=people, firms=firms, funds=funds)
+
+
 @bp.route("/audit")
 @login_required("admin")
 def audit_log():

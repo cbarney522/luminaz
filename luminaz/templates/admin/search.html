@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Search{% endblock %}{% block content %}<h1>Search</h1>
+<p class="sub">Find a person, a firm or a fund by name or email. Search only reads; it changes nothing.</p>
+<form method="get" class="card" style="display:flex;gap:10px;align-items:end">
+<div><label class="small" for="f-q">Name or email</label><br><input id="f-q" name="q" value="{{ q }}" autofocus></div>
+<button class="btn">Search</button></form>
+{% if q %}
+<div class="card"><h3>People ({{ people|length }})</h3>{% if people %}<table><tr><th>Name</th><th>Email</th><th>Role</th><th>Signed up</th><th>Last login</th></tr>{% for u in people %}<tr><td>{{ u.name }}</td><td class="small">{{ u.email }}</td><td>{{ u.role }}</td><td class="small">{{ u.created_at|date }}</td><td class="small">{{ u.last_login|date if u.last_login else "never" }}</td></tr>{% endfor %}</table>{% else %}<p class="small muted">No people match.</p>{% endif %}</div>
+<div class="card"><h3>Firms ({{ firms|length }})</h3>{% if firms %}<table><tr><th>Firm</th><th>State</th></tr>{% for f in firms %}<tr><td>{{ f.name }}</td><td>{{ f.state }}</td></tr>{% endfor %}</table>{% else %}<p class="small muted">No firms match.</p>{% endif %}</div>
+<div class="card"><h3>Funds ({{ funds|length }})</h3>{% if funds %}<table><tr><th>Fund</th><th>Number</th><th>Status</th></tr>{% for f in funds %}<tr><td><a href="{{ url_for('admin.fund', fund_id=f.id) }}">{{ f.name }}</a></td><td>{{ f.fund_number }}</td><td>{{ f.status }}</td></tr>{% endfor %}</table>{% else %}<p class="small muted">No funds match.</p>{% endif %}</div>
+{% endif %}{% endblock %}
