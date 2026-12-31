@@ -5,6 +5,20 @@ first. Rules are in AGENTS.md.
 
 ---
 
+## 30 December 2026 · Claude (builder) · Change 43: two lines on the manager page
+
+### What happened
+
+- Diane approved two lines on the manager landing page (voice, 30 December). Added to the Pricing card: "Managers who join now get a lower founding price for joining early." and a paragraph: "Many funds are listed here at once, so investors have plenty of choices. Your listing sits beside others, and we can't predict how long a raise will take."
+- The price reason is the early-joiner reason only. It is not tied to investor numbers or fund counts (listing agreement rule: joining early, not investor counts).
+- **83 of 83 tests pass.** Wording-only change; no new test.
+
+### Open decisions
+
+- Diane to confirm the two lines are final wording before launch (drafted in voice; her approval was given, the lawyer has not reviewed them).
+
+---
+
 ## 30 December 2026 · Claude (builder) · Change 42: posts page shows old drafts; investor catalog line
 
 ### What happened
